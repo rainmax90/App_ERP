@@ -33,7 +33,7 @@ const CONFIGS: Record<string, Config> = {
   },
   hr_params: {
     table: 'hr_params', title: 'Tham số nhân sự', module: 'hr', order: 'code',
-    sub: 'Có hiệu lực theo ngày: muốn đổi thì thêm dòng mới cùng mã, ngày hiệu lực mới (giữ dòng cũ để tra lại). PHEP_NAM = số ngày phép năm tiêu chuẩn.',
+    sub: 'Có hiệu lực theo ngày: muốn đổi thì thêm dòng mới cùng mã, ngày hiệu lực mới (giữ dòng cũ để tra lại). PHEP_NAM = số ngày phép năm tiêu chuẩn. Mã BHXH_*, BHYT_*, BHTN_*, KPCD_DN, LUONG_CO_SO, LUONG_TT_VUNG, GTGC_*, TC_* dùng cho Tính lương.',
     fields: [{ name: 'code', label: 'Mã', required: true, width: 140 }, { name: 'name', label: 'Tên tham số', required: true },
       { name: 'value', label: 'Giá trị', type: 'number', required: true, width: 120 }, { name: 'effective_from', label: 'Hiệu lực từ', type: 'date', required: true, width: 140 },
       { name: 'note', label: 'Ghi chú' }],
@@ -54,7 +54,8 @@ export default function SimpleCatalog({ kind }: { kind: keyof typeof CONFIGS }) 
   const [form] = Form.useForm()
   const searchRef = useRef<InputRef>(null)
   const mod = cfg.module || 'catalog'
-  const canEdit = perm(mod, 'edit'), canDel = perm(mod, 'delete')
+  // Tham số nhân sự: phép năm theo Hồ sơ nhân viên, tham số lương / bảo hiểm / thuế theo Tính lương (CSDL kiểm lại theo từng mã)
+  const canEdit = perm(mod, 'edit') || (kind === 'hr_params' && perm('payroll', 'edit')), canDel = perm(mod, 'delete')
 
   const load = async () => {
     setLoading(true)
