@@ -9,7 +9,8 @@ const count = (t: string, f?: (b: any) => any) => {
   if (f) b = f(b)
   return b.then((r: any) => r.count ?? 0)
 }
-const iso = (d: Date) => d.toISOString().slice(0, 10)
+// Ngày theo giờ máy (toISOString là giờ quốc tế → lệch về hôm trước từ 0h–7h sáng ở Việt Nam)
+const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 
 /** ① Trang phân hệ: Hành chính – Nhân sự (theo mockup H1, phần lương làm ở đợt sau) */
 export default function HrHome() {
