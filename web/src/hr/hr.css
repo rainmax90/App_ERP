@@ -1,0 +1,203 @@
+/* Giao diện các màn hình chuyển từ HRM V2.0 – chỉ áp dụng trong khung .hrm (HrShell).
+   Sinh từ styles.css của HRM: thêm tiền tố .hrm, bỏ bố cục sidebar/đăng nhập/cổng nhân viên (ERP có vỏ riêng).
+   Màu theo ERP: xanh #1F6B37, đỏ #C62F28, chữ Be Vietnam Pro. */
+.hrm, .tt-menu {--bg: #F4F6F4; --surface: #fff; --line: #E3E6EB; --line2: #EEF0F3; --head: #FAFBFC;
+  --text: #15181D; --muted: #5B6370; --accent: #1F6B37; --accent-d: #17552B; --accent-s: #E7F1EA;
+  --brand-red: #C62F28; --brand-red-s: #FBE7E5;
+  --ok: #14532D; --ok-s: #E7F4EC; --warn: #8A4B00; --warn-s: #FDF1E2; --err: #9B1C1C; --err-s: #FBE9E9;
+  --side: #FFFFFF; --side-text: #1F2A24; --side-sub: #4A5A50; --side-muted: #6B7A70; }
+.hrm * {box-sizing: border-box; }
+.hrm {margin: 0; font-family: "Be Vietnam Pro", system-ui, sans-serif; color: var(--text); background: var(--bg); font-size: 14px; }
+.hrm a {color: var(--accent); }
+.hrm a:hover {color: var(--accent-d); }
+.hrm h1 {font-size: 24px; margin: 4px 0 0; }
+.hrm h2 {font-size: 16px; margin: 0 0 10px; }
+.hrm .logo {width: 34px; height: 34px; border-radius: 8px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.hrm .main {flex: 1 1 560px; min-width: 0; padding: 24px 28px; display: flex; flex-direction: column; gap: 16px; }
+@media (max-width: 800px) {
+.hrm .main {padding: 16px; }
+}
+.hrm .page-head {display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; }
+.hrm .sub {font-size: 13px; color: var(--muted); }
+.hrm .row {display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.hrm .cols {display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.hrm .cols > * {flex: 1 1 380px; min-width: 0; }
+.hrm .grid4 {display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.hrm .card {background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.hrm .card.flush {padding: 0; overflow-x: auto; }
+.hrm .kpi .v {font-size: 22px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.hrm .btn {height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #D5D9E0; background: #fff; font: 500 14px "Be Vietnam Pro", sans-serif; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.hrm .btn:hover {background: #F7F8FA; }
+.hrm .btn.primary {background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.hrm .btn.primary:hover {background: var(--accent-d); }
+.hrm .btn.danger {color: var(--err); border-color: #E7B4B4; }
+.hrm .btn.sm {height: 32px; padding: 0 10px; font-size: 13px; }
+.hrm .btn:disabled {opacity: .5; cursor: not-allowed; }
+.hrm input, .hrm select, .hrm textarea {height: 40px; border: 1px solid #D5D9E0; border-radius: 8px; padding: 0 10px; font: 14px "Be Vietnam Pro", sans-serif; color: var(--text); background: #fff; }
+.hrm textarea {height: auto; padding: 10px; min-height: 70px; }
+.hrm input[type=checkbox] {width: 18px; height: 18px; }
+.hrm .mono, .hrm textarea.mono {font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+.hrm .field {display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--muted); }
+.hrm .field input, .hrm .field select, .hrm .field textarea {color: var(--text); }
+.hrm .form-grid {display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.hrm .seg {display: inline-flex; gap: 4px; background: #E9ECF1; padding: 4px; border-radius: 10px; }
+.hrm .seg button {height: 34px; padding: 0 14px; border: 0; border-radius: 7px; background: transparent; font: 600 13px "Be Vietnam Pro", sans-serif; color: var(--muted); cursor: pointer; }
+.hrm .seg button.on {background: #fff; color: var(--text); }
+.hrm table.t {border-collapse: collapse; width: 100%; }
+.hrm .t th {font-size: 12px; font-weight: 600; color: var(--muted); text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); background: var(--head); white-space: nowrap; position: sticky; top: 0; }
+.hrm .t td {font-size: 13px; padding: 8px 10px; border-bottom: 1px solid var(--line2); white-space: nowrap; }
+.hrm .t .n {text-align: right; font-variant-numeric: tabular-nums; }
+.hrm .t tr.click {cursor: pointer; }
+.hrm .t tr.click:hover {background: #F7F9FC; }
+.hrm .t tr.sel {background: var(--accent-s); }
+.hrm .t tr.grp td {background: #F1F4F9; font-weight: 600; }
+.hrm .t tfoot td {font-weight: 700; background: #F1F4F9; }
+.hrm .scroll {max-height: 70vh; overflow: auto; }
+.hrm .badge {display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: #F1F2F4; color: var(--muted); }
+.hrm .badge.ok {background: var(--ok-s); color: var(--ok); }
+.hrm .badge.warn {background: var(--warn-s); color: var(--warn); }
+.hrm .badge.err {background: var(--err-s); color: var(--err); }
+.hrm .badge.info {background: var(--accent-s); color: var(--accent-d); }
+.hrm .note {border-radius: 8px; padding: 10px 14px; font-size: 13px; }
+.hrm .note.err {background: var(--err-s); color: #5B1212; }
+.hrm .note.ok {background: var(--ok-s); color: var(--ok); }
+.hrm .note.warn {background: var(--warn-s); color: var(--warn); }
+.hrm .note.info {background: var(--accent-s); color: var(--accent-d); }
+.hrm .steps {display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; }
+.hrm .steps div {padding: 10px 12px; border-radius: 10px; background: var(--bg); color: var(--muted); font-size: 13px; }
+.hrm .steps div.done {background: var(--ok-s); color: var(--ok); }
+.hrm .steps div.now {background: var(--accent); color: #fff; }
+.hrm .modal-bg {position: fixed; inset: 0; background: rgba(16,24,38,.45); display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow: auto; z-index: 50; }
+.hrm .modal {background: #fff; border-radius: 14px; padding: 20px; width: min(760px, 100%); display: flex; flex-direction: column; gap: 14px; }
+.hrm .toast {position: fixed; right: 20px; bottom: 20px; z-index: 60; display: flex; flex-direction: column; gap: 8px; }
+.hrm .toast div {background: var(--text); color: #fff; padding: 12px 16px; border-radius: 10px; max-width: 420px; font-size: 14px; }
+.hrm .toast div.err {background: var(--err); }
+.hrm .kv {display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line2); font-size: 13px; }
+.hrm .kv span:first-child {color: var(--muted); }
+.hrm .bar {height: 10px; background: var(--line2); border-radius: 99px; }
+.hrm .bar i {display: block; height: 10px; border-radius: 99px; background: var(--accent); }
+.hrm .slip {background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; max-width: 760px; }
+.hrm .slip .hd {text-align: center; }
+.hrm .slip .sec {display: flex; justify-content: space-between; font-weight: 700; font-size: 13px; margin-top: 14px; padding-bottom: 4px; }
+.hrm .slip .line {display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line2); font-size: 13px; }
+.hrm .slip .net {display: flex; justify-content: space-between; margin-top: 14px; padding: 12px 14px; background: var(--accent-s); border-radius: 8px; font-size: 16px; font-weight: 700; }
+.hrm .tabs {display: flex; gap: 6px; flex-wrap: wrap; }
+.hrm .tabs a {padding: 8px 14px; border-radius: 99px; background: #fff; border: 1px solid var(--line); text-decoration: none; color: var(--text); font-size: 14px; }
+.hrm .tabs a.active {background: var(--accent); border-color: var(--accent); color: #fff; }
+.hrm .t.daygrid {width: auto; min-width: 100%; }
+.hrm .t.daygrid th, .hrm .t.daygrid td {padding: 0; text-align: center; border-left: 1px solid var(--line2); }
+.hrm .t.daygrid th {padding: 4px 2px; line-height: 1.3; min-width: 30px; }
+.hrm .t.daygrid th:first-child, .hrm .t.daygrid td:first-child {text-align: left; padding: 6px 8px; border-left: 0; }
+.hrm .t.daygrid td.n {padding: 6px 8px; }
+.hrm .t.daygrid td button {width: 100%; min-width: 30px; height: 32px; border: 0; background: transparent; font: 12px "Be Vietnam Pro", sans-serif; color: var(--text); cursor: pointer; font-variant-numeric: tabular-nums; }
+.hrm .t.daygrid td button:hover {background: var(--accent-s); }
+.hrm .t.daygrid .sun {background: #F1F4F9; }
+.hrm .t.daygrid th.sun {background: #E3E8F0; color: var(--text); }
+.hrm .t.daygrid td.mark button {background: var(--warn-s); color: var(--warn); font-weight: 700; }
+.hrm .t.daygrid td.lv-co_cong button {background: var(--ok-s); color: var(--ok); font-weight: 700; }
+.hrm .t.daygrid td.lv-tru_cong button {background: var(--err-s); color: var(--err); font-weight: 700; }
+.hrm .lv-swatch {display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin: 0 3px 0 6px; }
+.hrm .t.daygrid td.on button {background: var(--accent); color: #fff; font-weight: 700; }
+.hrm .t.kn th.n {vertical-align: bottom; white-space: normal; min-width: 120px; max-width: 160px; }
+.hrm .t.kn .kn-name {color: var(--text); margin-top: 4px; }
+.hrm .t.kn .kn-hide {height: 22px; padding: 0 6px; font-size: 11px; margin-top: 4px; }
+.hrm .t.kn td.kn-cell {padding: 0; position: relative; border-left: 1px solid var(--line2); }
+.hrm .t.kn td.kn-cell input, .hrm .t.kn td.kn-cell span {display: block; width: 100%; min-width: 110px; height: 36px; line-height: 36px; border: 0; border-radius: 0; padding: 0 10px; text-align: right; background: transparent; font-variant-numeric: tabular-nums; }
+.hrm .t.kn td.kn-cell input:focus {outline: 2px solid var(--accent); outline-offset: -2px; background: var(--accent-s); }
+.hrm .t.kn td.kn-cell.neg input, .hrm .t.kn td.kn-cell.neg span {color: var(--err); }
+.hrm .t.kn .kn-dot {position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: #E08A1E; }
+.hrm .t.kn tfoot td.n {border-left: 1px solid var(--line); }
+.hrm .selbar {display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 14px 10px; padding: 8px 12px; border-radius: 8px; background: var(--err-s); color: var(--err); font-size: 13px; }
+.hrm .delmenu {position: relative; }
+.hrm .delmenu-list {position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; min-width: 270px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 4px; box-shadow: 0 8px 24px rgba(16,24,38,.12); }
+.hrm .delmenu-list button {display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; padding: 8px 10px; border: 0; border-radius: 7px; background: transparent; font: 500 13px "Be Vietnam Pro", sans-serif; color: var(--err); text-align: left; cursor: pointer; }
+.hrm .delmenu-list button:hover {background: var(--err-s); }
+.hrm .btn.danger-fill {background: var(--err); border-color: var(--err); color: #fff; font-weight: 600; }
+.hrm .btn.danger-fill:hover {background: #7E1616; }
+.hrm .t td.ck, .hrm .t th.ck {width: 34px; padding-right: 0; }
+.hrm .calc-scope {display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hrm .calc-scope label {display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 10px; padding: 12px; cursor: pointer; }
+.hrm .calc-scope label.on {border-color: var(--accent); background: var(--accent-s); }
+.hrm .calc-scope input {margin-top: 3px; }
+.hrm .deptpick {display: flex; flex-direction: column; gap: 10px; max-height: 50vh; overflow: auto; }
+.hrm .deptpick-grp {border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.hrm .deptpick-head {display: flex; gap: 8px; align-items: center; padding: 8px 12px; background: var(--head); font-weight: 700; cursor: pointer; }
+.hrm .deptpick-item {display: flex; gap: 8px; align-items: center; padding: 7px 12px 7px 32px; border-top: 1px solid var(--line2); cursor: pointer; }
+.hrm .deptpick-item .grow {flex: 1; }
+@media (max-width: 640px) {
+.hrm .calc-scope {grid-template-columns: 1fr; }
+}
+.hrm .rp-grid {display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.hrm .rp-grid > .card {grid-column: span 2; min-width: 0; }
+.hrm .rp-grid > .card.rp-wide {grid-column: span 3; }
+@media (max-width: 1100px) {
+.hrm .rp-grid > .card, .hrm .rp-grid > .card.rp-wide {grid-column: 1 / -1; }
+}
+.hrm .vbars {display: flex; align-items: flex-end; gap: 12px; height: 230px; padding: 6px 4px 0; border-bottom: 1px solid var(--line); }
+.hrm .vbar {flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; }
+.hrm .vbar .v {font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hrm .vbar > button {width: 100%; max-width: 54px; border: 0; padding: 0; border-radius: 6px 6px 0 0; background: #A8CDB3; cursor: pointer; }
+.hrm .vbar.on > button, .hrm .vbar > button:hover {background: var(--accent); }
+.hrm .vbar .l {font-size: 11px; color: var(--muted); text-align: center; line-height: 1.3; margin-bottom: -38px; height: 34px; }
+.hrm .vbars {margin-bottom: 40px; }
+.hrm .vbars.pair {height: 190px; }
+.hrm .pair-bars {display: flex; gap: 3px; align-items: flex-end; justify-content: center; width: 100%; flex: 1; min-height: 0; }
+.hrm .pair-bars i {display: block; width: 40%; max-width: 20px; border-radius: 4px 4px 0 0; background: var(--accent); }
+.hrm .pair-bars i.gross {background: #A8CDB3; }
+.hrm .dot {display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--accent); vertical-align: -1px; margin-right: 4px; }
+.hrm .dot.gross {background: #A8CDB3; }
+.hrm .hbar {display: grid; grid-template-columns: minmax(0, 150px) 1fr 84px; gap: 8px; align-items: center; font-size: 13px; margin: 6px 0; }
+.hrm .hbar.wide {grid-template-columns: minmax(0, 220px) 1fr 100px; }
+.hrm .hbar > span {overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hrm .hbar > div {height: 14px; background: var(--line2); border-radius: 7px; overflow: hidden; }
+.hrm .hbar > div > i {display: block; height: 100%; background: var(--accent); border-radius: 7px; }
+.hrm .hbar.red > div > i {background: var(--brand-red); }
+.hrm .hbar > b {text-align: right; font-variant-numeric: tabular-nums; }
+.hrm .chg {display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line2); font-size: 13px; }
+.hrm .chg .up {color: var(--ok); }
+.hrm .chg .down {color: var(--err); }
+.hrm .steps {list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.hrm .steps li {border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; color: var(--muted); font-size: 13px; display: flex; flex-direction: column; }
+.hrm .steps li span {font-size: 11px; }
+.hrm .steps li.done {background: var(--ok-s); border-color: #B7DCC4; color: var(--ok); }
+.hrm .steps li.now {background: var(--accent-s); border-color: var(--accent); color: var(--accent-d); }
+.hrm .dropzone {border: 2px dashed #B8C4BC; }
+@media print {
+.hrm .page-head .row {display: none; }
+.hrm .main {padding: 0; }
+}
+.hrm kbd.hk {margin-left: 6px; font: 600 10.5px ui-monospace, Consolas, monospace; padding: 0 4px; line-height: 15px; border: 1px solid currentColor; border-radius: 4px; opacity: .7; }
+@media (max-width: 800px) {
+.hrm kbd.hk {display: none; }
+}
+.hrm .t tr.cur > td {background: var(--ok-s); }
+.hrm .t tr.cur > td:first-child {box-shadow: inset 3px 0 0 var(--accent); }
+.hrm .t th.tt-th {position: sticky; padding-right: 26px; }
+.tt-label {overflow: hidden; text-overflow: ellipsis; display: inline-block; max-width: 100%; vertical-align: bottom; }
+.tt-btn {position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: var(--muted); font-size: 11px; cursor: pointer; padding: 2px 3px; border-radius: 4px; }
+.tt-btn:hover {background: #E9EDF2; }
+.tt-btn.on {color: var(--accent); background: var(--accent-s); }
+.tt-rz {position: absolute; right: -3px; top: 0; bottom: 0; width: 7px; cursor: col-resize; z-index: 2; border-right: 2px solid transparent; }
+.tt-rz:hover, .hrm th.rz-on .tt-rz {border-right-color: var(--accent); }
+.hrm table.t.fixed {table-layout: fixed; }
+.hrm table.t.fixed td, .hrm table.t.fixed th {overflow: hidden; text-overflow: ellipsis; }
+.tt-menu {position: fixed; z-index: 1000; width: 260px; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(15,23,42,.14); padding: 6px; font-size: 13px; display: flex; flex-direction: column; gap: 2px; }
+.tt-menu > button {text-align: left; border: 0; background: transparent; padding: 7px 8px; border-radius: 6px; font: 13px "Be Vietnam Pro", sans-serif; color: var(--text); cursor: pointer; }
+.tt-menu > button:hover {background: var(--accent-s); }
+.tt-menu-h {font-size: 12px; font-weight: 600; color: var(--muted); padding: 2px 8px 4px; }
+.tt-menu-sep {border-top: 1px solid var(--line2); margin-top: 4px; padding: 6px 8px 2px; font-size: 12px; color: var(--muted); }
+.tt-menu input:not([type]) {margin: 2px 4px 4px; height: 32px; }
+.tt-menu-list {max-height: 240px; overflow: auto; }
+.tt-menu-list label {display: flex; gap: 8px; align-items: center; padding: 4px 8px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+.tt-menu-list label:hover {background: #F4F6F8; }
+.tt-menu-list .tt-all {font-weight: 600; }
+.tt-menu-f {display: flex; gap: 6px; justify-content: space-between; padding: 6px 4px 2px; flex-wrap: wrap; }
+.tt-link {border: 0; background: transparent; color: var(--accent); font: 13px "Be Vietnam Pro", sans-serif; cursor: pointer; padding: 2px 4px; }
+.tt-note {font-size: 12px; color: var(--accent-d); background: var(--accent-s); padding: 6px 14px; display: flex; gap: 8px; align-items: center; }
+
+/* Khung trong ERP */
+.hrm { background: transparent; min-height: auto; }
+.hrm .hrm-main { max-width: 1440px; margin: 0 auto; padding: 20px 24px 40px; display: flex; flex-direction: column; gap: 16px; }
+.hrm .page-head h1 { font-size: 24px; margin: 4px 0 0; }
+.hrm .card { box-shadow: none; }
+@media (max-width: 800px) { .hrm .hrm-main { padding: 12px; } }
