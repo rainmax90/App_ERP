@@ -154,7 +154,7 @@ export function ActivityLog({ table, id }: { table: string; id: string }) {
   const { perm } = useApp()
   const [rows, setRows] = useState<any[]>([])
   const [names, setNames] = useState<Record<string, string>>({})
-  const can = perm('system', 'view')
+  const can = perm('audit', 'view')
   useEffect(() => {
     if (!can || !id) return
     sb.from('audit_log').select('*').eq('table_name', table).eq('record_id', id).order('at', { ascending: false }).limit(30)

@@ -5,7 +5,7 @@ import { AreaChartOutlined, ExportOutlined, ImportOutlined, InboxOutlined, ToolO
 import { sb } from '../lib/supabase'
 import { useApp } from '../context'
 import { useApp as useProject } from '../btc/context'
-import { MODULES, activeTab, moduleOfPath } from '../modules'
+import { CONSTRUCTION_PERMS, MODULES, activeTab, moduleOfPath } from '../modules'
 import type { ModuleDef, Need, Tab } from '../modules'
 import { PasswordForm } from '../pages/Login'
 
@@ -45,6 +45,7 @@ export function GlobalSearch({ big = false }: { big?: boolean }) {
       sb.from('projects').select('id, code, name').or(`code.ilike.${like},name.ilike.${like}`).limit(5).then((r) => r.data || []),
     ])
     setOpts([
+      ...(perm('ai', 'view') ? [{ value: 'a:' + t, label: <span>Hỏi trợ lý AI · <b>{t}</b></span> }] : []),
       ...mods,
       ...partners.map((p: any) => ({ value: 'm:/catalog/partners/' + p.id, label: <span>Đối tác · <b>{p.code}</b> {p.name}</span> })),
       ...projects.map((p: any) => ({ value: 'p:' + p.id, label: <span>Dự án · <b>{p.code}</b> {p.name}</span> })),
@@ -59,7 +60,11 @@ export function GlobalSearch({ big = false }: { big?: boolean }) {
       onSearch={search}
       onSelect={(v: string) => {
         setText(''); setOpts([])
-        if (v.startsWith('p:')) { setProjectId(v.slice(2)); nav('/thi-cong') } else nav(v.slice(2))
+        if (v.startsWith('a:')) nav('/ai?q=' + encodeURIComponent(v.slice(2)))
+        else if (v.startsWith('p:')) {
+          // Dự án: người có quyền Thi công mở trang Thi công của dự án đó; người khác mở danh mục dự án
+          setProjectId(v.slice(2)); nav(CONSTRUCTION_PERMS.some((m) => perm(m, 'view')) ? '/thi-cong' : '/catalog/projects')
+        } else nav(v.slice(2))
       }}
       style={{ flex: big ? 1 : '1 1 260px', maxWidth: big ? 'none' : 480, marginLeft: big ? 0 : 'auto' }}
       notFoundContent={text.trim() ? 'Không tìm thấy' : null}
