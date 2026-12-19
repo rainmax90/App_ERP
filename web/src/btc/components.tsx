@@ -56,7 +56,7 @@ export function ItemSelect({ value, onChange, kinds = ['VT'], disabled, style, o
         popupRender={(menu) => (
           <>
             {menu}
-            {perm('catalog', 'edit') && !onlyIds && (<><Divider style={{ margin: '4px 0' }} />
+            {perm('item', 'edit') && !onlyIds && (<><Divider style={{ margin: '4px 0' }} />
               <Button type="link" icon={<PlusOutlined />} onClick={() => setOpen(true)}>Thêm mới</Button></>)}
           </>
         )}
