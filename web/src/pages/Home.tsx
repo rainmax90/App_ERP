@@ -7,6 +7,7 @@ import { useApp } from '../context'
 import { GROUPS, MODULES } from '../modules'
 import { GlobalSearch, ShellBar, useAllowed } from '../components/ShellBar'
 import { Icon } from '../components/Icon'
+import { Alerts } from './Alerts'
 
 const WEEKDAY = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy']
 const TABLE_NAME: Record<string, string> = {
@@ -27,7 +28,7 @@ export default function Home() {
   const allowed = useAllowed()
   const [feed, setFeed] = useState<any[]>([])
   const [names, setNames] = useState<Record<string, string>>({})
-  const canLog = perm('system', 'view')
+  const canLog = perm('audit', 'view')
 
   // Diễn biến: 8 thay đổi mới nhất; tự cập nhật khi có thay đổi mới (Supabase Realtime)
   useEffect(() => {
@@ -42,8 +43,11 @@ export default function Home() {
       }
     }
     load()
-    const ch = sb.channel('home-feed').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'audit_log' }, load).subscribe()
-    return () => { sb.removeChannel(ch) }
+    // Gom các thay đổi dồn dập (nhập Excel hàng nghìn dòng) thành một lần tải lại mỗi 5 giây
+    let t: ReturnType<typeof setTimeout> | null = null
+    const later = () => { if (!t) t = setTimeout(() => { t = null; load() }, 5000) }
+    const ch = sb.channel('home-feed').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'audit_log' }, later).subscribe()
+    return () => { if (t) clearTimeout(t); sb.removeChannel(ch) }
   }, [canLog])
 
   const now = dayjs()
@@ -80,10 +84,7 @@ export default function Home() {
             ))}
           </div>
           <aside className="side">
-            <section className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: 10 }} aria-label="Hệ thống tự phát hiện">
-              <h2>Hệ thống tự phát hiện</h2>
-              <small style={{ color: '#5B635D' }}>Cảnh báo (tiến độ chậm, hồ sơ sắp quá hạn, tồn kho thiếu…) sẽ hiện ở đây khi các phân hệ chạy.</small>
-            </section>
+            <Alerts />
             {canLog && (
               <section className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: 10 }} aria-label="Diễn biến trực tiếp">
                 <h2 style={{ display: 'flex', alignItems: 'center', gap: 8 }}><span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: 999, background: '#C62F28' }} />Diễn biến trực tiếp</h2>
