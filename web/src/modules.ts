@@ -1,5 +1,6 @@
 // Danh sách phân hệ: KHAI BÁO MỘT NƠI. Trang chủ, thanh trên cùng (tab + menu con), tìm kiếm đều đọc từ đây.
-// Mã quyền (perm) trùng modules.code trong cơ sở dữ liệu (001_core.sql, 002_construction.sql, 004_hr.sql).
+// Mã quyền (perm) trùng modules.code trong cơ sở dữ liệu (001_core, 002_construction, 004_hr, 006_permissions_fix, 008_finance).
+// Chứng từ của phân hệ mới khai báo ở docs/defs.tsx, đường dẫn /d/<mã>.
 // ready = false: phân hệ chưa làm, bấm vào hiện trang "Đang xây dựng".
 
 export type Need = [module: string, act: 'view' | 'edit' | 'delete' | 'approve'] | 'admin'
@@ -42,23 +43,23 @@ const I = {
   log: 'M12 7v5l3 2M12 21a9 9 0 100-18 9 9 0 000 18',
 }
 
-// Danh mục chung: gồm cả danh mục của Ban Thi công (vật tư, dự án – vị trí – hạng mục, tổ đội, lý do hủy, chi phí, kho)
+// Danh mục chung: khách hàng & NCC, phòng ban (catalog) · vật tư, ĐVT, tổ đội, chi phí (item) · dự án – vị trí – hạng mục (zone)
 const CATALOG_TABS: Tab[] = [
   { label: 'Tổng quan', path: '/catalog' },
   { label: 'Khách hàng & NCC', path: '/catalog/partners', need: ['catalog', 'view'] },
   { label: 'Dự án, vị trí, hạng mục', path: '/catalog/projects', need: ['zone', 'view'] },
-  { label: 'Danh mục vật tư', path: '/catalog/items', need: ['catalog', 'view'] },
+  { label: 'Danh mục vật tư', path: '/catalog/items', need: ['item', 'view'] },
   { label: 'Phòng ban', path: '/catalog/departments', need: ['catalog', 'view'] },
-  { label: 'Danh mục khác', path: '/catalog/small', need: ['catalog', 'view'] },
+  { label: 'Danh mục khác', path: '/catalog/small', need: ['item', 'view'] },
 ]
 
 // Ban Thi công: giữ đúng menu app BTC
 const CONSTRUCTION_TABS: Tab[] = [
   { label: 'Tổng quan', path: '/thi-cong' },
   { label: 'Danh mục', children: [
-    { label: 'Danh mục vật tư', path: '/catalog/items', need: ['catalog', 'view'] },
+    { label: 'Danh mục vật tư', path: '/catalog/items', need: ['item', 'view'] },
     { label: 'Dự án, vị trí, hạng mục', path: '/catalog/projects', need: ['zone', 'view'] },
-    { label: 'Danh mục khác', path: '/catalog/small', need: ['catalog', 'view'] },
+    { label: 'Danh mục khác', path: '/catalog/small', need: ['item', 'view'] },
   ] },
   { label: 'Cấp vật tư (PO)', path: '/po', need: ['po', 'view'] },
   { label: 'Kho dự án', need: ['stock', 'view'], children: [
@@ -88,11 +89,11 @@ const CONSTRUCTION_TABS: Tab[] = [
     { label: 'Số dư đầu kỳ', path: '/system/opening', need: ['system', 'view'] },
     { label: 'Đánh số phiếu', path: '/system/numbering', need: ['system', 'view'] },
     { label: 'Khóa sổ', path: '/system/locks', need: ['lock', 'view'] },
-    { label: 'Nhật ký', path: '/system/log', need: ['system', 'view'] },
+    { label: 'Nhật ký', path: '/system/log', need: ['audit', 'view'] },
     { label: 'Người dùng & phân quyền', path: '/system/users', need: 'admin' },
   ] },
 ]
-// Hành chính – Nhân sự: theo menu app HRM V2.0 (đợt 1, chưa có phần lương)
+// Hành chính – Nhân sự: theo menu app HRM V2.0 + Tính lương (đợt 2)
 const HR_TABS: Tab[] = [
   { label: 'Tổng quan', path: '/hr' },
   { label: 'Hồ sơ nhân viên', path: '/hr/nhan-vien', need: ['hr', 'view'] },
@@ -104,26 +105,86 @@ const HR_TABS: Tab[] = [
     { label: 'Tham số (phép năm)', path: '/hr/danh-muc/tham-so', need: ['hr', 'view'] },
     { label: 'Phòng ban (Danh mục chung)', path: '/catalog/departments', need: ['catalog', 'view'] },
   ] },
-  { label: 'Của tôi', path: '/hr/cua-toi' },
+  { label: 'Tính lương', need: ['payroll', 'view'], children: [
+    { label: 'Bảng lương theo kỳ', path: '/hr/luong' },
+    { label: 'Lương nhân viên', path: '/d/salaries' },
+    { label: 'Tham số lương, bảo hiểm, thuế', path: '/hr/danh-muc/tham-so' },
+  ] },
+  { label: 'Của tôi', children: [
+    { label: 'Hồ sơ & đơn nghỉ phép', path: '/hr/cua-toi' },
+    { label: 'Phiếu lương', path: '/hr/phieu-luong' },
+  ] },
 ]
-export const HR_PERMS = ['hr', 'hr_private', 'timesheet', 'leave']
+const SALES_TABS: Tab[] = [
+  { label: 'Tổng quan', path: '/sales' },
+  { label: 'Dự án tiềm năng', path: '/d/opportunities' },
+  { label: 'Báo giá & dự thầu', path: '/d/quotations' },
+  { label: 'Nhật ký chăm sóc', path: '/d/activities' },
+  { label: 'Người liên hệ', path: '/d/contacts' },
+  { label: 'Khách hàng & CĐT', path: '/catalog/partners', need: ['catalog', 'view'] },
+]
+const DESIGN_TABS: Tab[] = [
+  { label: 'Tổng quan', path: '/design' },
+  { label: 'BOQ – bảng khối lượng', path: '/d/boqs' },
+  { label: 'Dự án, vị trí, hạng mục', path: '/catalog/projects', need: ['zone', 'view'] },
+]
+const SETTLEMENT_TABS: Tab[] = [
+  { label: 'Tổng quan', path: '/settlement' },
+  { label: 'Hợp đồng CĐT', path: '/d/contracts' },
+  { label: 'Nghiệm thu & đề nghị TT', path: '/d/claims' },
+  { label: 'Thanh toán tổ đội', path: '/d/crew-settlements' },
+  { label: 'Tổng hợp hợp đồng', path: '/settlement/report' },
+]
+const PURCHASE_TABS: Tab[] = [
+  { label: 'Tổng quan', path: '/purchase' },
+  { label: 'Đơn mua hàng', path: '/d/purchase-orders' },
+  { label: 'Lô hàng nhập khẩu', path: '/d/shipments' },
+  { label: 'Hàng chưa về đủ', path: '/purchase/report' },
+  { label: 'Nhà cung cấp', path: '/catalog/partners', need: ['catalog', 'view'] },
+]
+const WAREHOUSE_TABS: Tab[] = [
+  { label: 'Tổng quan', path: '/warehouse' },
+  { label: 'Phiếu kho', children: [
+    { label: 'Nhập mua', path: '/d/wh?type=NM' }, { label: 'Nhập thành phẩm SX', path: '/d/wh?type=NSX' }, { label: 'Nhập trả lại', path: '/d/wh?type=NTL' },
+    { label: 'Xuất cho dự án', path: '/d/wh?type=XDA' }, { label: 'Xuất cho sản xuất', path: '/d/wh?type=XSX' }, { label: 'Xuất bán', path: '/d/wh?type=XB' },
+    { label: 'Xuất hủy', path: '/d/wh?type=XH' }, { label: 'Chuyển kho', path: '/d/wh?type=CK' }, { label: 'Kiểm kê', path: '/d/wh?type=KK' }, { label: 'Tất cả phiếu', path: '/d/wh' },
+  ] },
+  { label: 'Tồn kho & thẻ kho', path: '/wh/stock' },
+]
+const FACTORY_TABS: Tab[] = [
+  { label: 'Tổng quan', path: '/factory' },
+  { label: 'Lệnh sản xuất', path: '/d/production' },
+  { label: 'Báo cáo sản lượng', path: '/production/report' },
+]
+const FINANCE_TABS: Tab[] = [
+  { label: 'Tổng quan', path: '/finance' },
+  { label: 'Nhập từ Excel', path: '/finance/import' },
+  { label: 'Báo cáo', children: [
+    { label: 'Bảng cân đối số phát sinh', path: '/finance/trial-balance' },
+    { label: 'Sổ chi tiết tài khoản', path: '/finance/ledger' },
+    { label: 'Công nợ theo đối tượng', path: '/finance/debts' },
+    { label: 'Chi phí – doanh thu công trình', path: '/finance/projects' },
+  ] },
+  { label: 'Danh mục tài khoản', path: '/finance/accounts' },
+]
+export const HR_PERMS = ['hr', 'hr_private', 'timesheet', 'leave', 'payroll']
 
 export const CONSTRUCTION_PERMS = ['zone', 'po', 'stock', 'asset', 'cash', 'progress', 'report', 'lock']
 
 export const MODULES: ModuleDef[] = [
-  { key: 'sales', name: 'Kinh doanh & Đấu thầu', group: 'Ban KTKT & Đấu thầu', icon: I.bid, path: '/m/sales', ready: false },
-  { key: 'design', name: 'Thiết kế – BOQ', group: 'Ban KTKT & Đấu thầu', icon: I.ruler, path: '/m/design', ready: false },
+  { key: 'sales', name: 'Kinh doanh & Đấu thầu', group: 'Ban KTKT & Đấu thầu', icon: I.bid, path: '/sales', ready: true, tabs: SALES_TABS },
+  { key: 'design', name: 'Thiết kế – BOQ', group: 'Ban KTKT & Đấu thầu', icon: I.ruler, path: '/design', ready: true, tabs: DESIGN_TABS },
   { key: 'construction', name: 'Thi công', group: 'Ban Thi công', icon: I.build, path: '/thi-cong', ready: true, anyOf: CONSTRUCTION_PERMS, projectBar: true, tabs: CONSTRUCTION_TABS },
-  { key: 'settlement', name: 'Thanh quyết toán', group: 'Ban Thi công', icon: I.money, path: '/m/settlement', ready: false },
-  { key: 'purchase', name: 'Mua hàng – XNK', group: 'Vật tư & Sản xuất', icon: I.truck, path: '/m/purchase', ready: false },
-  { key: 'warehouse', name: 'Tổng kho', group: 'Vật tư & Sản xuất', icon: I.box, path: '/m/warehouse', ready: false },
-  { key: 'factory', name: 'Nhà máy', group: 'Vật tư & Sản xuất', icon: I.factory, path: '/m/factory', ready: false },
-  { key: 'finance', name: 'Công nợ – Kế toán', group: 'Tài chính – Kế toán', icon: I.ledger, path: '/m/finance', ready: false },
+  { key: 'settlement', name: 'Thanh quyết toán', group: 'Ban Thi công', icon: I.money, path: '/settlement', ready: true, tabs: SETTLEMENT_TABS },
+  { key: 'purchase', name: 'Mua hàng – XNK', group: 'Vật tư & Sản xuất', icon: I.truck, path: '/purchase', ready: true, tabs: PURCHASE_TABS },
+  { key: 'warehouse', name: 'Tổng kho', group: 'Vật tư & Sản xuất', icon: I.box, path: '/warehouse', ready: true, tabs: WAREHOUSE_TABS },
+  { key: 'factory', name: 'Nhà máy', group: 'Vật tư & Sản xuất', icon: I.factory, path: '/factory', ready: true, tabs: FACTORY_TABS },
+  { key: 'finance', name: 'Công nợ – Kế toán', group: 'Tài chính – Kế toán', icon: I.ledger, path: '/finance', ready: true, tabs: FINANCE_TABS },
   { key: 'hr', name: 'Nhân sự', group: 'Hành chính – Nhân sự', icon: I.users, path: '/hr', ready: true, anyOf: HR_PERMS, tabs: HR_TABS },
-  { key: 'catalog', name: 'Danh mục chung', group: 'Quản trị hệ thống', icon: I.list, path: '/catalog', ready: true, anyOf: ['catalog', 'zone'], tabs: CATALOG_TABS },
+  { key: 'catalog', name: 'Danh mục chung', group: 'Quản trị hệ thống', icon: I.list, path: '/catalog', ready: true, anyOf: ['catalog', 'zone', 'item'], tabs: CATALOG_TABS },
   { key: 'users', name: 'Người dùng & phân quyền', group: 'Quản trị hệ thống', icon: I.key, path: '/system/users', ready: true, need: 'admin' },
-  { key: 'ai', name: 'Trợ lý AI', group: 'Quản trị hệ thống', icon: I.spark, path: '/m/ai', ready: false },
-  { key: 'system', name: 'Nhật ký hệ thống', group: 'Quản trị hệ thống', icon: I.log, path: '/system/log', ready: true },
+  { key: 'ai', name: 'Trợ lý AI', group: 'Quản trị hệ thống', icon: I.spark, path: '/ai', ready: true },
+  { key: 'audit', name: 'Nhật ký hệ thống', group: 'Quản trị hệ thống', icon: I.log, path: '/system/log', ready: true },
 ]
 
 export const moduleByKey = (k?: string) => MODULES.find((m) => m.key === k)

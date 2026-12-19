@@ -1,56 +1,78 @@
-import type { ReactNode } from 'react'
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Suspense, lazy } from 'react'
+import type { ComponentType, ReactNode } from 'react'
+import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { Spin } from 'antd'
 import { configured } from './lib/supabase'
 import { useApp } from './context'
 import type { Act } from './context'
 import { useApp as useProject } from './btc/context'
-import { NoProject } from './btc/components'
 import { ShellBar } from './components/ShellBar'
 import { CONSTRUCTION_PERMS, HR_PERMS } from './modules'
 import Login, { ChangePasswordPage, SetupHelp } from './pages/Login'
 import Home from './pages/Home'
-import ComingSoon from './pages/ComingSoon'
-import CatalogHome from './pages/catalog/CatalogHome'
-import Partners from './pages/catalog/Partners'
-import PartnerForm from './pages/catalog/PartnerForm'
-import SimpleCatalog from './pages/catalog/SimpleCatalog'
-import Users from './pages/system/Users'
-import AuditLog from './pages/system/AuditLog'
+import { DOCS } from './docs/defs'
+
+// Màn hình tải khi mở tới (chia nhỏ gói web: điện thoại ở công trường mở nhanh hơn)
+const L = (f: () => Promise<{ default: ComponentType<any> }>) => lazy(f)
+const N = <T extends Record<string, any>>(f: () => Promise<T>, name: keyof T) => lazy(() => f().then((m) => ({ default: m[name] as ComponentType<any> })))
+const ComingSoon = L(() => import('./pages/ComingSoon'))
+const CatalogHome = L(() => import('./pages/catalog/CatalogHome'))
+const Partners = L(() => import('./pages/catalog/Partners'))
+const PartnerForm = L(() => import('./pages/catalog/PartnerForm'))
+const SimpleCatalog = L(() => import('./pages/catalog/SimpleCatalog'))
+const Users = L(() => import('./pages/system/Users'))
+const AuditLog = L(() => import('./pages/system/AuditLog'))
 // Ban Thi công (chuyển nguyên từ app BTC)
-import Dashboard from './btc/pages/Dashboard'
-import Items from './btc/pages/catalog/Items'
-import ProjectTree from './btc/pages/catalog/ProjectTree'
-import SmallCatalogs from './btc/pages/catalog/SmallCatalogs'
-import PoList from './btc/pages/po/PoList'
-import PoForm from './btc/pages/po/PoForm'
-import StockList from './btc/pages/stock/StockList'
-import StockForm from './btc/pages/stock/StockForm'
-import AssetRegister from './btc/pages/assets/AssetRegister'
-import AssetCardForm from './btc/pages/assets/AssetCardForm'
-import AssetVoucherList from './btc/pages/assets/AssetVoucherList'
-import AssetVoucherForm from './btc/pages/assets/AssetVoucherForm'
-import CashList from './btc/pages/cash/CashList'
-import CashForm from './btc/pages/cash/CashForm'
-import StockReport from './btc/pages/reports/StockReport'
-import IssueReport from './btc/pages/reports/IssueReport'
-import ReturnCancelReport from './btc/pages/reports/ReturnCancelReport'
-import SupplyReport from './btc/pages/reports/SupplyReport'
-import CashReport from './btc/pages/reports/CashReport'
-import ProgressReport from './btc/pages/reports/ProgressReport'
-import ProgressUpdate from './btc/pages/progress/ProgressUpdate'
-import FiscalYears from './btc/pages/system/FiscalYears'
-import OpeningBalances from './btc/pages/system/OpeningBalances'
-import Numbering from './btc/pages/system/Numbering'
-import Locks from './btc/pages/system/Locks'
-import PrintPage from './btc/pages/print/PrintPage'
+const Dashboard = L(() => import('./btc/pages/Dashboard'))
+const Items = L(() => import('./btc/pages/catalog/Items'))
+const ProjectTree = L(() => import('./btc/pages/catalog/ProjectTree'))
+const SmallCatalogs = L(() => import('./btc/pages/catalog/SmallCatalogs'))
+const PoList = L(() => import('./btc/pages/po/PoList'))
+const PoForm = L(() => import('./btc/pages/po/PoForm'))
+const StockList = L(() => import('./btc/pages/stock/StockList'))
+const StockForm = L(() => import('./btc/pages/stock/StockForm'))
+const AssetRegister = L(() => import('./btc/pages/assets/AssetRegister'))
+const AssetCardForm = L(() => import('./btc/pages/assets/AssetCardForm'))
+const AssetVoucherList = L(() => import('./btc/pages/assets/AssetVoucherList'))
+const AssetVoucherForm = L(() => import('./btc/pages/assets/AssetVoucherForm'))
+const CashList = L(() => import('./btc/pages/cash/CashList'))
+const CashForm = L(() => import('./btc/pages/cash/CashForm'))
+const StockReport = L(() => import('./btc/pages/reports/StockReport'))
+const IssueReport = L(() => import('./btc/pages/reports/IssueReport'))
+const ReturnCancelReport = L(() => import('./btc/pages/reports/ReturnCancelReport'))
+const SupplyReport = L(() => import('./btc/pages/reports/SupplyReport'))
+const CashReport = L(() => import('./btc/pages/reports/CashReport'))
+const ProgressReport = L(() => import('./btc/pages/reports/ProgressReport'))
+const ProgressUpdate = L(() => import('./btc/pages/progress/ProgressUpdate'))
+const FiscalYears = L(() => import('./btc/pages/system/FiscalYears'))
+const OpeningBalances = L(() => import('./btc/pages/system/OpeningBalances'))
+const Numbering = L(() => import('./btc/pages/system/Numbering'))
+const Locks = L(() => import('./btc/pages/system/Locks'))
+const PrintPage = L(() => import('./btc/pages/print/PrintPage'))
+const DocPrint = L(() => import('./pages/print/DocPrint'))
 // Nhân sự (chuyển từ HRM V2.0)
-import HrShell from './hr/HrShell'
-import HrHome from './hr/HrHome'
-import NhanVien from './hr/pages/NhanVien'
-import ChamCong from './hr/pages/ChamCong'
-import NghiPhep from './hr/pages/NghiPhep'
-import CuaToi from './hr/pages/CuaToi'
+const HrShell = L(() => import('./hr/HrShell'))
+const HrHome = L(() => import('./hr/HrHome'))
+const NhanVien = L(() => import('./hr/pages/NhanVien'))
+const ChamCong = L(() => import('./hr/pages/ChamCong'))
+const NghiPhep = L(() => import('./hr/pages/NghiPhep'))
+const CuaToi = L(() => import('./hr/pages/CuaToi'))
+// Phân hệ nghiệp vụ (v0.4): khung chứng từ chung + trang tổng quan + báo cáo
+const DocList = L(() => import('./docs/DocList'))
+const DocForm = L(() => import('./docs/DocForm'))
+const homes = () => import('./pages/biz/Homes')
+const SalesHome = N(homes, 'SalesHome'), DesignHome = N(homes, 'DesignHome'), SettlementHome = N(homes, 'SettlementHome')
+const PurchaseHome = N(homes, 'PurchaseHome'), WarehouseHome = N(homes, 'WarehouseHome'), FactoryHome = N(homes, 'FactoryHome')
+const reports = () => import('./pages/biz/Reports')
+const WhStock = N(reports, 'WhStock'), PurchaseReport = N(reports, 'PurchaseReport'), ProductionReport = N(reports, 'ProductionReport'), SettlementReport = N(reports, 'SettlementReport')
+const fin = () => import('./pages/finance/Finance')
+const FinanceHome = N(fin, 'FinanceHome'), AccImport = N(fin, 'AccImport'), TrialBalance = N(fin, 'TrialBalance'), Ledger = N(fin, 'Ledger')
+const Debts = N(fin, 'Debts'), FinProjects = N(fin, 'ProjectReport'), Accounts = N(fin, 'Accounts')
+const Assistant = L(() => import('./pages/ai/Assistant'))
+const pay = () => import('./pages/payroll/Payroll')
+const PayrollPage = N(pay, 'PayrollPage'), MyPayslips = N(pay, 'MyPayslips')
+const NoProject = () => <p style={{ padding: 24, color: '#5B635D' }}>Bạn chưa được giao dự án nào. Nhờ Quản trị tích dự án và quyền ở mục Hệ thống → Người dùng & phân quyền.</p>
+const Loading = () => <div style={{ padding: 80, textAlign: 'center' }}><Spin size="large" /></div>
 
 const Denied = () => <main className="page"><div className="card card-pad">Bạn không có quyền xem trang này.</div></main>
 
@@ -71,29 +93,38 @@ function Btc({ module, any, children }: { module?: string; any?: string[]; child
   )
 }
 
+/** Chứng từ của phân hệ mới: /d/<mã> danh sách, /d/<mã>/<id | new> form (quyền Xem; tạo mới cần Sửa) */
+function DocRoute({ form }: { form?: boolean }) {
+  const { doc = '', id } = useParams()
+  const def = DOCS[doc]
+  if (!def) return <Navigate to="/" />
+  return <Need module={def.module} act={form && id === 'new' ? 'edit' : 'view'}>{form ? <DocForm key={doc + id} def={def} /> : <DocList key={doc} def={def} />}</Need>
+}
+
 export default function App() {
   const { session, loading, profile, recovery } = useApp()
   const loc = useLocation()
   if (!configured) return <SetupHelp />
-  if (loading) return <div style={{ padding: 80, textAlign: 'center' }}><Spin size="large" /></div>
+  if (loading) return <Loading />
   if (!session) return <Login />
   if (profile && !profile.active) return <main className="page"><div className="card card-pad">Tài khoản đã ngừng hoạt động. Liên hệ Ban Quản trị hệ thống.</div></main>
   if (profile?.must_change_password || recovery) return <ChangePasswordPage />
   if (loc.pathname === '/') return <Home />
-  if (loc.pathname.startsWith('/print/')) return <Routes><Route path="/print/:kind/:id" element={<PrintPage />} /></Routes>
+  if (loc.pathname.startsWith('/print/')) return <Suspense fallback={<Loading />}><Routes><Route path="/print/doc/:doc/:id" element={<DocPrint />} /><Route path="/print/:kind/:id" element={<PrintPage />} /></Routes></Suspense>
 
   return (
     <>
       <ShellBar />
+      <Suspense fallback={<Loading />}>
       <Routes>
         {/* Danh mục chung */}
-        <Route path="/catalog" element={<Need any={['catalog', 'zone']}><CatalogHome /></Need>} />
+        <Route path="/catalog" element={<Need any={['catalog', 'zone', 'item']}><CatalogHome /></Need>} />
         <Route path="/catalog/partners" element={<Need module="catalog"><Partners /></Need>} />
         <Route path="/catalog/partners/:id" element={<Need module="catalog"><PartnerForm /></Need>} />
         <Route path="/catalog/departments" element={<Need module="catalog"><SimpleCatalog kind="departments" /></Need>} />
-        <Route path="/catalog/items" element={<Btc module="catalog"><Items /></Btc>} />
+        <Route path="/catalog/items" element={<Need module="item"><div className="content"><Items /></div></Need>} />
         <Route path="/catalog/projects" element={<Need module="zone"><div className="content"><ProjectTree /></div></Need>} />
-        <Route path="/catalog/small" element={<Btc module="catalog"><SmallCatalogs /></Btc>} />
+        <Route path="/catalog/small" element={<Need module="item"><div className="content"><SmallCatalogs /></div></Need>} />
         <Route path="/catalog/units" element={<Navigate to="/catalog/small" replace />} />
 
         {/* Ban Thi công – đúng menu app BTC */}
@@ -120,7 +151,7 @@ export default function App() {
         <Route path="/system/numbering" element={<Btc module="system"><Numbering /></Btc>} />
         <Route path="/system/locks" element={<Btc module="lock"><Locks /></Btc>} />
 
-        {/* Quản trị hệ thống */}
+        {/* Hành chính – Nhân sự */}
         <Route path="/hr" element={<Need any={HR_PERMS}><HrHome /></Need>} />
         <Route path="/hr/nhan-vien" element={<Need module="hr"><HrShell><NhanVien /></HrShell></Need>} />
         <Route path="/hr/cham-cong" element={<Need module="timesheet"><HrShell period><ChamCong /></HrShell></Need>} />
@@ -128,12 +159,39 @@ export default function App() {
         <Route path="/hr/cua-toi" element={<HrShell><CuaToi /></HrShell>} />
         <Route path="/hr/danh-muc/chuc-vu" element={<Need module="hr"><SimpleCatalog key="pos" kind="positions" /></Need>} />
         <Route path="/hr/danh-muc/dia-diem" element={<Need module="hr"><SimpleCatalog key="ws" kind="work_sites" /></Need>} />
-        <Route path="/hr/danh-muc/tham-so" element={<Need module="hr"><SimpleCatalog key="par" kind="hr_params" /></Need>} />
+        <Route path="/hr/danh-muc/tham-so" element={<Need any={['hr', 'payroll']}><SimpleCatalog key="par" kind="hr_params" /></Need>} />
+        <Route path="/hr/luong" element={<Need module="payroll"><PayrollPage /></Need>} />
+        <Route path="/hr/phieu-luong" element={<MyPayslips />} />
+
+        {/* Phân hệ nghiệp vụ (v0.4) */}
+        <Route path="/d/:doc" element={<DocRoute />} />
+        <Route path="/d/:doc/:id" element={<DocRoute form />} />
+        <Route path="/sales" element={<Need module="sales"><SalesHome /></Need>} />
+        <Route path="/design" element={<Need module="design"><DesignHome /></Need>} />
+        <Route path="/settlement" element={<Need module="settlement"><SettlementHome /></Need>} />
+        <Route path="/settlement/report" element={<Need module="settlement"><SettlementReport /></Need>} />
+        <Route path="/purchase" element={<Need module="purchase"><PurchaseHome /></Need>} />
+        <Route path="/purchase/report" element={<Need module="purchase"><PurchaseReport /></Need>} />
+        <Route path="/warehouse" element={<Need module="warehouse"><WarehouseHome /></Need>} />
+        <Route path="/wh/stock" element={<Need module="warehouse"><WhStock /></Need>} />
+        <Route path="/factory" element={<Need module="factory"><FactoryHome /></Need>} />
+        <Route path="/production/report" element={<Need module="factory"><ProductionReport /></Need>} />
+        <Route path="/finance" element={<Need module="finance"><FinanceHome /></Need>} />
+        <Route path="/finance/import" element={<Need module="finance"><AccImport /></Need>} />
+        <Route path="/finance/trial-balance" element={<Need module="finance"><TrialBalance /></Need>} />
+        <Route path="/finance/ledger" element={<Need module="finance"><Ledger /></Need>} />
+        <Route path="/finance/debts" element={<Need module="finance"><Debts /></Need>} />
+        <Route path="/finance/projects" element={<Need module="finance"><FinProjects /></Need>} />
+        <Route path="/finance/accounts" element={<Need module="finance"><Accounts /></Need>} />
+        <Route path="/ai" element={<Need module="ai"><Assistant /></Need>} />
+
+        {/* Quản trị hệ thống */}
         <Route path="/system/users" element={<Need admin><Users /></Need>} />
-        <Route path="/system/log" element={<Need module="system"><AuditLog /></Need>} />
+        <Route path="/system/log" element={<Need module="audit"><AuditLog /></Need>} />
         <Route path="/m/:key" element={<ComingSoon />} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
+      </Suspense>
     </>
   )
 }
