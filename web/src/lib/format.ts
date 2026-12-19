@@ -14,6 +14,25 @@ export const toISO = (d: any) => (d ? dayjs(d).format('YYYY-MM-DD') : null)
 export const numFormatter = (v: any) => (v === undefined || v === null || v === '' ? '' : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.'))
 export const numParser = (v: any) => (v ? v.replace(/\./g, '').replace(',', '.') : '') as any
 
+// Ô nhập số có phần lẻ (khối lượng, tỷ giá): hiện 1.234,56 (chấm nghìn, phẩy thập phân).
+// Lúc đang gõ giữ nguyên chữ người dùng gõ. Đọc: "1.250,5" → 1250.5 · "12,5" → 12.5 · "1.250.000" → 1250000 · "10.55" → 10.55
+export const decFormatter = (v: any, info?: { userTyping: boolean; input: string }) => {
+  if (info?.userTyping) return info.input
+  if (v === undefined || v === null || v === '') return ''
+  const [i, d] = String(v).split('.')
+  return i.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (d !== undefined ? ',' + d : '')
+}
+export const decParser = (v: any) => {
+  let s = String(v ?? '').replace(/\s/g, '')
+  if (!s) return '' as any
+  if (s.includes(',') && s.includes('.')) s = s.replace(/\./g, '').replace(',', '.')
+  else if (s.includes(',')) s = s.replace(',', '.')
+  else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '')
+  return s as any
+}
+// Ngày hôm nay theo giờ máy người dùng (không dùng toISOString vì đó là giờ quốc tế, lệch ngày từ 0h–7h sáng ở Việt Nam)
+export const today = () => dayjs().format('YYYY-MM-DD')
+
 // Đọc số tiền bằng chữ (dùng cho phiếu thu / chi)
 const DIGITS = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín']
 function readTriple(n: number, full: boolean): string {
