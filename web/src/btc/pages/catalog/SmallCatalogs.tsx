@@ -42,8 +42,8 @@ function EditTable({ def }: { def: typeof TABLES[number] }) {
   const kw = text.trim().toLowerCase()
   const all: any[] = lk[def.data]
   const rows = kw ? all.filter((r) => def.fields.some((f) => String(r[f.key] ?? '').toLowerCase().includes(kw))) : all
-  const canEditRows = isAdmin || (!def.adminOnly && perm('catalog', 'edit'))
-  const canDel = isAdmin || (!def.adminOnly && perm('catalog', 'delete'))
+  const canEditRows = isAdmin || (!def.adminOnly && perm('item', 'edit'))
+  const canDel = isAdmin || (!def.adminOnly && perm('item', 'delete'))
   // v2.5: xóa mục chưa phát sinh (DB chặn mục đã có phiếu). Không còn công tắc Đang dùng.
   const bulk = useBulkDelete(def.table, rows, () => lk.reload(), {
     statuses: 'all', everyone: canDel, noun: 'mục', name: (r) => [r.code, r.name].filter(Boolean).join(' – '),

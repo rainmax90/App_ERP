@@ -28,12 +28,12 @@ export default function Items() {
     && (active === 'all' || String(+i.active) === active)
     && (!text || `${i.code} ${i.name}`.toLowerCase().includes(text.toLowerCase()))), [items, kind, cat, active, text])
 
-  const canEdit = (r: any) => perm('catalog', 'edit') || r.created_by === session?.user.id
-  const canDel = (r: any) => perm('catalog', 'delete') || r.created_by === session?.user.id
-  const canAdd = perm('catalog', 'edit')
+  const canEdit = (r: any) => perm('item', 'edit') || r.created_by === session?.user.id
+  const canDel = (r: any) => perm('item', 'delete') || r.created_by === session?.user.id
+  const canAdd = perm('item', 'edit')
   // v2.5: xóa mã chưa phát sinh (PO, phiếu, thẻ tài sản). Đã phát sinh → DB chặn, báo lỗi. Không còn công tắc Đang dùng.
   const bulk = useBulkDelete('items', rows, () => { setSelected(null); reload() }, {
-    statuses: canDel, everyone: perm('catalog', 'delete') || canAdd, noun: 'mã vật tư', name: (r) => `${r.code} – ${r.name}`,
+    statuses: canDel, everyone: perm('item', 'delete') || canAdd, noun: 'mã vật tư', name: (r) => `${r.code} – ${r.name}`,
     note: 'Mã đã phát sinh ở PO, phiếu kho sẽ không xóa được.',
   })
   const openRow = (r: any) => (canEdit(r) ? setEdit(r) : setView(r))
