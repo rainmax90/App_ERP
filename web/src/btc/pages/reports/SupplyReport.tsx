@@ -1,3 +1,4 @@
+import dayjs from 'dayjs'
 import { useEffect, useMemo, useState } from 'react'
 import { App as AntApp, Select, Table, Tag } from 'antd'
 import { ReportKeys } from '../../hotkeys'
@@ -56,7 +57,7 @@ export default function SupplyReport() {
   }, [lines, cat, type, zone, hm, level, D, tree, itemById, wiById, unitName, m2])
 
   const sum = (k: string) => rows.reduce((s, r) => s + r[k], 0)
-  const today = new Date().toISOString().slice(0, 10)
+  const today = dayjs().format('YYYY-MM-DD')   // giờ máy, không dùng giờ quốc tế
   if (!projectId) return <NoProject />
   return (
     <div className="panel">
